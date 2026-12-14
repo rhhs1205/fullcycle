@@ -71,9 +71,11 @@ export class DashboardService {
       .createQueryBuilder('tarefa')
       .select('tarefa.prioridade', 'prioridade')
       .addSelect('COUNT(*)::int', 'quantidade')
+      .where('tarefa.concluida = :concluida', { concluida: false })
       .groupBy('tarefa.prioridade')
       .getRawMany<LinhaPrioridade>();
   }
+
 
   private contarPorCategoria(): Promise<LinhaCategoria[]> {
     return this.tarefas

@@ -9,7 +9,7 @@ export class CriarCategoriaDto {
   @Transform(aparar)
   @IsString()
   @IsNotEmpty()
-  @MaxLength(80)
+  @MaxLength(60)
   nome: string;
 
   @ApiPropertyOptional({ example: '#1e88e5' })

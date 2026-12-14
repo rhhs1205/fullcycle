@@ -69,8 +69,15 @@ export class TarefasStore {
   }
 
   remover(id: number): Observable<void> {
-    return this.service.remover(id);
+    return this.service.remover(id).pipe(
+      tap(() => {
+        this.atualizarEstado({
+          tarefas: this.estado().tarefas.filter(tarefa => tarefa.id !== id)
+        });
+      })
+    );
   }
+
 
   private substituir(tarefa: Tarefa): void {
     this.atualizarEstado({
