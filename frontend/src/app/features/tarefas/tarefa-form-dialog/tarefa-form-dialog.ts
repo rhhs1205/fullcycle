@@ -54,7 +54,7 @@ export class TarefaFormDialog {
     descricao: [this.tarefa?.descricao ?? '', Validators.maxLength(500)],
     prioridade: [this.tarefa?.prioridade ?? ('media' as Prioridade), Validators.required],
     categoriaId: [this.tarefa?.categoriaId ?? this.data.categoriaId ?? (null as number | null)],
-    concluida: [false],
+    concluida: [this.tarefa?.concluida ?? false],
   });
 
   protected salvar(): void {
